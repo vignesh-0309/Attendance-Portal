@@ -7,12 +7,14 @@ function App() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
+  const API = "https://attendance-portal-2-nxjw.onrender.com/api/attendance";
+
   const loadAttendance = async () => {
     try {
-      const response = await fetch("https://attendance-portal-2-nxjw.onrender.com/api/attendance");
+      const response = await fetch(API);
       const data = await response.json();
       setAttendance(data);
-    } catch {
+    } catch (error) {
       setMessage("Cannot connect to backend server.");
     }
   };
@@ -28,13 +30,13 @@ function App() {
     }
 
     try {
-      const response = await fetch("https://attendance-portal-2-nxjw.onrender.com/api/attendance");
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name }),
-        }
-      );
+      const response = await fetch(API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name })
+      });
 
       const data = await response.json();
       setMessage(data.message);
@@ -43,7 +45,7 @@ function App() {
         setName("");
         loadAttendance();
       }
-    } catch {
+    } catch (error) {
       setMessage("Backend connection failed.");
     }
   };
@@ -56,10 +58,9 @@ function App() {
     if (!confirmDelete) return;
 
     try {
-      console.log("Delete button clicked, ID:", id);
-      const response = await fetch("https://attendance-portal-2-nxjw.onrender.com/api/attendance");
-        { method: "DELETE" }
-      );
+      const response = await fetch(`${API}/${id}`, {
+        method: "DELETE"
+      });
 
       const data = await response.json();
       setMessage(data.message);
@@ -67,7 +68,7 @@ function App() {
       if (response.ok) {
         loadAttendance();
       }
-    } catch(error){
+    } catch (error) {
       setMessage("Delete Error: " + error.message);
     }
   };
