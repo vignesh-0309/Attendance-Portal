@@ -35,9 +35,7 @@ app.post("/api/attendance", (req, res) => {
   const { name } = req.body;
 
   if (!name || !name.trim()) {
-    return res.status(400).json({
-      message: "Name is required"
-    });
+    return res.status(400).json({ message: "Name is required" });
   }
 
   const date = new Date().toLocaleDateString("en-CA");
@@ -63,9 +61,26 @@ app.post("/api/attendance", (req, res) => {
     id: result.lastInsertRowid
   });
 });
+app.all("/api/attendance/:id", (req, res) => {
+    console.log("DELETE API HIT");
+  const id = Number(req.params.id);
 
-const PORT = 5000;
+  console.log("Deleting attendance ID:", id);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  const result = db.prepare(
+    "DELETE FROM attendance WHERE id = ?"
+  ).run(id);
+
+  console.log("Deleted records:", result.changes);
+
+  res.json({
+    message: result.changes > 0
+      ? "Attendance deleted successfully!"
+      : "Record not found",
+    deleted: result.changes
+  });
+});
+
+app.listen(5000, () => {
+  console.log("Server running on http://localhost:5000");
 });
