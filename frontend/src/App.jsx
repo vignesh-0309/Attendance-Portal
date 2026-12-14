@@ -9,7 +9,7 @@ function App() {
 
   const loadAttendance = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/attendance");
+      const response = await fetch(`https://attendance-portal-2-nxjw.onrender.com/api/attendence");
       const data = await response.json();
       setAttendance(data);
     } catch {
@@ -29,7 +29,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/attendance",
+        "https://attendance-portal-2-nxjw.onrender.com/api/attendance",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -59,7 +59,7 @@ function App() {
     try {
       console.log("Delete button clicked, ID:", id);
       const response = await fetch(
-        `http://localhost:5000/api/attendance/${id}`,
+        `https://attendance-portal-2-nxjw.onrender.com/api/attendance/${id}`,
         { method: "DELETE" }
       );
 
